@@ -1,0 +1,205 @@
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>iBakeThis Pizza Order</title>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="logo-img-wrapper">
+          <img
+            class="company-logo"
+            src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8cGl6emF8ZW58MHx8MHx8fDA%3D"
+            alt="Company logo"
+          />
+        </div>
+        <p>
+          Your order from <br />
+          <strong>iBakeThis</strong>
+        </p>
+      </header>
+      <div id="shop" class="shop">
+        <div class="cart-wrapper">
+          <!-- All the items in your cart should be displayed inside this ul -->
+          <ul id="cart" class="cart">
+            <!-- Use this <li> as a template for the new pizzas added to your cart -->
+            <li class="pizza-item">
+              <p class="item-name">Pizza Bonita</p>
+              <!-- Controls the item quantity -->
+              <div class="count-container">
+                <!-- Decrease the quantity -->
+                <button
+                  data-minus-btn
+                  class="minus-btn"
+                  aria-label="Decrease the number of items"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="icon icon-tabler icon-tabler-minus"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    stroke-width="2.5"
+                    stroke="currentColor"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M5 12l14 0" />
+                  </svg>
+                </button>
+                <!-- Display the current quantity -->
+                <input
+                  data-item-count
+                  class="item-count"
+                  type="number"
+                  value="1"
+                />
+                <!-- Increase the quantity -->
+                <button
+                  data-plus-btn
+                  class="plus-btn"
+                  aria-label="Decrease the number of items"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="icon icon-tabler icon-tabler-plus"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    stroke-width="2.5"
+                    stroke="currentColor"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M12 5l0 14" />
+                    <path d="M5 12l14 0" />
+                  </svg>
+                </button>
+              </div>
+              <!-- Display the item price -->
+              <p class="item-price-wrapper">
+                $<span data-item-price class="item-price">8.79</span>
+              </p>
+            </li>
+          </ul>
+          <!-- Clicking this button will open a modal asking the user to choose other pizzas to add to cart -->
+          <button id="add-a-pizza-btn" class="add-a-pizza-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="icon icon-tabler icon-tabler-pizza"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="currentColor"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path
+                d="M12 21.5c-3.04 0 -5.952 -.714 -8.5 -1.983l8.5 -16.517l8.5 16.517a19.09 19.09 0 0 1 -8.5 1.983z"
+              />
+              <path
+                d="M5.38 15.866a14.94 14.94 0 0 0 6.815 1.634a14.944 14.944 0 0 0 6.502 -1.479"
+              />
+              <path d="M13 11.01v-.01" />
+              <path d="M11 14v-.01" />
+            </svg>
+            Add a pizza
+          </button>
+        </div>
+
+        <div class="total-price-container">
+          <div>
+            <p>Subtotal</p>
+            <p>$<span class="subtotal-price">8.79</span></p>
+          </div>
+          <div>
+            <p>Shipping</p>
+            <p>$<span class="shipping-price">2</span></p>
+          </div>
+          <div>
+            <p>Total (VAT incl.)</p>
+            <p>$<span class="total-price">10.79</span></p>
+          </div>
+        </div>
+        <!-- Clicking this button should display a "Thanks for your purchase!" pop-up message -->
+        <button class="checkout-btn">Checkout</button>
+      </div>
+    </div>
+
+    <!-- Use this modal to add new items to your cart (these are hidden by default) -->
+    <div id="modal-wrapper" class="modal-wrapper hidden">
+      <div id="modal" class="modal">
+        <h2>What pizza would you like to add?</h2>
+        <div class="pizza-selection">
+          <button
+            class="new-pizza"
+            data-new-pizza
+            data-value="bonita"
+            data-label="Select the pizza bonita item"
+          >
+            <p class="pizza-name" data-new-pizza-name>Pizza Bonita</p>
+            <p>$<span class="pizza-price" data-new-pizza-price>8.79</span></p>
+          </button>
+          <button
+            class="new-pizza"
+            data-new-pizza
+            data-value="vegetarian"
+            data-label="Select the pizza vegetarian item"
+          >
+            <p class="pizza-name" data-new-pizza-name>Pizza Vegetarian</p>
+            <p>$<span class="pizza-price" data-new-pizza-price>6.79</span></p>
+          </button>
+          <button
+            class="new-pizza"
+            data-new-pizza
+            data-value="quattro-stagioni"
+            data-label="Select the pizza quatro stagioni item"
+          >
+            <p class="pizza-name" data-new-pizza-name>Pizza Quattro Stagioni</p>
+            <p>$<span class="pizza-price" data-new-pizza-price>10.59</span></p>
+          </button>
+          <button
+            class="new-pizza"
+            data-new-pizza
+            data-value="quattro-formaggi"
+            data-label="Select the pizza quatro formaggi item"
+          >
+            <p class="pizza-name" data-new-pizza-name>Pizza Quattro Formaggi</p>
+            <p>$<span class="pizza-price" data-new-pizza-price>11.29</span></p>
+          </button>
+          <button
+            class="new-pizza"
+            data-new-pizza
+            data-value="napoli"
+            data-label="Select the pizza napoli item"
+          >
+            <p class="pizza-name" data-new-pizza-name>Pizza Napoli</p>
+            <p>$<span class="pizza-price" data-new-pizza-price>8.79</span></p>
+          </button>
+          <button
+            class="new-pizza"
+            data-new-pizza
+            data-value="pepperoni"
+            data-label="Select the pizza pepperoni item"
+          >
+            <p class="pizza-name" data-new-pizza-name>Pizza Pepperoni</p>
+            <p>$<span class="pizza-price" data-new-pizza-price>8.79</span></p>
+          </button>
+        </div>
+        <!-- Clicking this button should add the selected item to your cart -->
+        <button class="add-to-cart-btn">Add to cart</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
